@@ -1,0 +1,30 @@
+{% extends 'login.html' %} 
+
+{% block title %} Prijava {% endblock %} 
+
+{% block main %} 
+    {% if error %} 
+        <div class="error-message"> 
+            {{ error }} 
+        </div> 
+    {% endif %} 
+
+    <form method="POST"> 
+        <div class="form-group"> 
+            <label for="username">Korisničko ime</label> 
+            <input type="text" id="username" name="username" required>   
+        </div> 
+
+        <div class="form-group"> 
+            <label for="password">Lozinka</label> 
+            <input type="password" id="password" name="password" required>   
+        </div>  
+
+        <button type="submit" class="form-submit">Prijava</button>
+    </form> 
+
+    <p style="margin-top: 20px;"> 
+        Nemate nalog? 
+        <a href="{{ BASE }}customer/register">Registrujte se</a> 
+    </p>
+{% endblock %}

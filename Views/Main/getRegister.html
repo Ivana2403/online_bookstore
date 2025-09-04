@@ -1,0 +1,55 @@
+{% extends "_global/login.html" %}
+
+{% block main %} 
+<div>  
+    <div> 
+        <h2> Registracija </h2>
+        <form action="{{ BASE }}customer/register" method="POST"> 
+            
+            <div> 
+                <label for="input_username">Korisničko ime</label> 
+                <input type="text" id="input_username" name="req_username"
+                       required placeholder="Unesite korisničko ime" 
+                       pattern="^[a-zA-Z0-9._-]{2,64}$" 
+                       title="Dozvoljeni su slova, brojevi i znaci '.', '_', '-', minimalno 2 karaktera">
+            </div> 
+
+            <div> 
+                <label for="input_email">Email</label> 
+                <input type="email" id="input_email" name="req_email"
+                       required placeholder="Unesite email">
+            </div>  
+
+            <div> 
+                <label for="input_forename">Ime</label> 
+                <input type="text" id="input_forename" name="req_forename"
+                       required placeholder="Unesite ime" 
+                       pattern="^[a-zA-Z]{2,64}$" 
+                       title="Ime mora imati bar 2 slova">
+            </div>   
+
+            <div> 
+                <label for="input_surname">Prezime</label> 
+                <input type="text" id="input_surname" name="req_surname"
+                       required placeholder="Unesite prezime" 
+                       pattern="^[a-zA-Z]{2,64}$" 
+                       title="Prezime mora imati bar 2 slova">
+            </div>   
+
+            <div> 
+                <label for="input_password">Lozinka</label> 
+                <input type="password" id="input_password" name="req_password"
+                       required placeholder="Unesite lozinku"
+                       minlength="6"
+                       title="Lozinka mora imati najmanje 6 karaktera">
+            </div>  
+
+            <button type="submit" class="form-submit">Registruj se</button>
+        </form> 
+    </div>  
+</div>
+{% endblock %}
+
+
+
+

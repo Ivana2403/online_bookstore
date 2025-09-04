@@ -1,0 +1,37 @@
+{% extends "_global/index.html" %}
+
+{% block main %}
+<h1>{{ book.title|escape }}</h1>  
+<p>{{ book.description|escape }}</p> 
+
+<h2>Recenzije</h2>
+<ul>
+    {% for review in reviews %}
+        <li>
+            <strong>{{ review.username|escape }}</strong> 
+            ({{ review.created_at|date("d.m.Y. H:i") }}): <br>
+            {{ review.content|escape }}
+        </li>
+    {% else %}
+        <li>Još uvek nema recenzija za ovu knjigu.</li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+<h3>Dodaj svoju recenziju</h3>
+<form method="POST" action="/book/{{ book.book_id }}/review/add">
+    <div class="form-group">
+        <label for="review_content">Vaša recenzija:</label><br>
+        <textarea id="review_content" name="review_content" rows="4" cols="50" required></textarea>
+    </div>
+    <button type="submit" class="form-submit">Pošalji recenziju</button>
+</form>
+{% endblock %}
+
+{% block naslov %}
+<h1>{{ book.title|escape }}</h1> 
+<p>ID ovog žanra je {{ genre.genre_id }}</p> 
+{% endblock %}
+
+

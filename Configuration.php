@@ -1,0 +1,16 @@
+<?php 
+
+final class Configuration {
+    const DATABASE_HOST = 'localhost'; 
+    const DATABASE_USER = 'root'; 
+    const DATABASE_PASS = '';
+    const DATABASE_NAME = 'online_bookstore'; 
+
+    const SESSION_STORAGE_CLASS = '\\App\Core\\Session\\FileSessionStorage'; 
+    const SESSION_STORAGE_ARGUMENTS = ['./session/']; 
+
+    const FINGERPRINT_PROVIDER_CLASS = '\\App\\Core\\Fingerprint\\BasicFingerprintProvider';
+
+
+}
+

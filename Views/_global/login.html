@@ -1,0 +1,33 @@
+<!DOCTYPE html> 
+<html lang="sr">
+<head>
+    <title>{% block title %}Online Knjižara{% endblock %}</title> 
+    <meta charset="utf-8"> 
+    <link rel="stylesheet" href="{{ BASE }}assets/css/style.css">
+</head> 
+
+<body>
+    <section class="container"> 
+        <header class="main-header"> 
+            <div class="logo-container"> 
+                <img alt="Logo Online Knjižara" src="{{ BASE }}assets/img/site/logo.jpg" width="350" height="100"> 
+            </div> 
+
+            <nav class="main-nav">  
+                <div class="nav-link">
+                    <a class="nav-link" href="{{ BASE }}customer/register">Registracija</a>  
+                    <a class="nav-link" href="{{ BASE }}customer/login">Prijava</a>  
+                </div> 
+            </nav> 
+        </header> 
+
+        <div class="main-content"> 
+            {% block main %} 
+            <!-- Ovde ide sadržaj stranice -->
+            {% endblock %}
+        </div> 
+    </section> 
+
+    <script src="{{ BASE }}assets/js/main.js"></script>
+</body>
+</html>

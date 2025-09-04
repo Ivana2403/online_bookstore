@@ -1,0 +1,1 @@
+<h1> <?php echo htmlspecialchars($genre -> name)?></h1>

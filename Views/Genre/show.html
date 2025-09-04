@@ -1,0 +1,24 @@
+{% extends "_global/index.html" %}
+
+{% block main %}
+<h1>{{ genre.name|escape }}</h1>  
+<p>Spisak knjiga u ovom žanru:</p> 
+    
+<ul>
+    {% for book in booksInGenre %} 
+        <li>
+            <a href="/book/{{ book.book_id }}"> 
+                {{ book.title|escape }}
+            </a><br> 
+            {{ book.description|escape }}
+        </li>
+    {% else %}
+        <li>Trenutno nema knjiga u ovom žanru.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
+
+{% block naslov %}
+<h1>{{ genre.name|escape }}</h1> 
+<p>ID ovog žanra je {{ genre.genre_id }}</p> 
+{% endblock %}
